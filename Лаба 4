@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+void main(List<String> args) {
+  runApp(MaterialApp(home: MyWidget()));
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  
+  int likes = 9;
+  bool isCliced = false;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(
+      child: Container(
+        width: 200,
+        padding: EdgeInsets.all(8),
+        color: Colors.pink[50],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text("$likes likes"),
+            IconButton(onPressed:(){
+              setState(() {
+                isCliced= !isCliced;
+                if (isCliced) {
+                  likes++;
+                }
+                  else {
+                    likes--;
+                  }
+
+              
+              });
+            }, icon: Icon(isCliced ? Icons.favorite: Icons.favorite_outline, color: Colors.red,))
+          ],
+        ),
+    ),));
+  }
+}
